@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LFBBSSJVWY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LFBBSSJVWY');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>残業代の計算方法|割増率の一覧と、月給から1時間あたりの金額を出す手順</title>
+<meta name="description" content="残業代は「1時間あたりの賃金 × 割増率 × 時間」で計算します。時間外25%・深夜25%・休日35%・月60時間超50%の割増率と、月給から時給を出す手順を、例つきで解説。入力はブラウザ内だけで計算します。">
+<link rel="canonical" href="https://lil-tplab.tech/tools/zangyo/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="残業代の計算方法|割増率の一覧と手順">
+<meta property="og:url" content="https://lil-tplab.tech/tools/zangyo/">
+<meta name="robots" content="index,follow">
+<style>
+  body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; max-width: 760px; margin: 0 auto; padding: 16px; line-height: 1.8; color: #222; }
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; border-left: 4px solid #4a7; padding-left: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  th, td { border: 1px solid #ccc; padding: 6px; text-align: left; }
+  th { background: #f3f8f4; }
+  fieldset { border: 1px solid #ccc; border-radius: 6px; margin: 12px 0; }
+  label { display: inline-block; margin: 4px 12px 4px 0; }
+  input[type=number] { width: 7em; padding: 4px; font-size: 1rem; }
+  button { padding: 6px 16px; font-size: 1rem; }
+  #result { background: #f3f8f4; border-radius: 6px; padding: 12px; margin-top: 12px; min-height: 2em; }
+  #result .err { color: #b00; }
+  .formula { background: #f6f6f6; padding: 10px; border-radius: 6px; font-weight: bold; }
+  .note { font-size: .85rem; color: #555; }
+  footer { margin-top: 3rem; font-size: .8rem; color: #666; border-top: 1px solid #ddd; padding-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+<p class="note"><a href="../">← 無料ツール一覧</a></p>
+<h1>残業代の計算方法|割増率の一覧と、月給から1時間あたりの金額を出す手順</h1>
+<p>残業代は、次の式で計算します。</p>
+<p class="formula">残業代 = 1時間あたりの賃金 × 割増率 × 残業した時間</p>
+<p>この3つが分かれば、電卓でも出せます。下で順番に説明し、最後にブラウザ内で計算できる欄を置きました。</p>
+
+<h2>1. 割増率の一覧(労働基準法の最低ライン)</h2>
+<table>
+  <tr><th>働いた場面</th><th>割増率</th><th>メモ</th></tr>
+  <tr><td>法定労働時間を超えた(1日8時間・週40時間超)</td><td>25%以上</td><td>いわゆる普通の残業。1.25倍</td></tr>
+  <tr><td>時間外が月60時間を超えた分</td><td>50%以上</td><td>1.5倍。中小企業も2023年4月から対象</td></tr>
+  <tr><td>深夜(22時〜翌5時)に働いた</td><td>25%以上</td><td>時間外と重なると 25%+25%=50%</td></tr>
+  <tr><td>法定休日に働いた</td><td>35%以上</td><td>1.35倍。法定休日の深夜は 35%+25%=60%</td></tr>
+</table>
+<p class="note">会社の就業規則や雇用契約で、これより高い率が決まっている場合があります。その場合は会社の決まりが優先です。</p>
+
+<h2>2. 1時間あたりの賃金を出す(月給の人)</h2>
+<p>時給の人は、その時給がそのまま「1時間あたりの賃金」です。月給の人は、次の式で出します。</p>
+<p class="formula">1時間あたりの賃金 = 月給 ÷ 月の平均所定労働時間</p>
+<p>月の平均所定労働時間は、「(365日 − 年間休日)× 1日の所定労働時間 ÷ 12」で求めます。</p>
+<p>例:年間休日120日、1日8時間の場合 → (365−120)×8÷12 ≒ 163.3時間。月給25万円なら 250,000 ÷ 163.3 ≒ 約1,531円です。</p>
+<p>注意:月給に含めない手当があります。家族手当・通勤手当・住宅手当(など法律で決まったもの)・別居手当・子女教育手当・臨時の賃金・1か月を超える期間ごとの賞与は、計算の元になる月給から除きます。基本給と、含める手当の合計で計算してください。</p>
+
+<h2>3. 計算例</h2>
+<p>1時間あたり1,531円の人が、通常の残業を月20時間した場合:</p>
+<p>1,531 × 1.25 × 20 = 約38,275円</p>
+<p>そのうち5時間が深夜(22時以降)に重なった場合は、その5時間分だけ割増率が 1.5 倍(25%+25%)になります。</p>
+
+<h2>4. ブラウザ内で計算する(入力は送信されません)</h2>
+<fieldset>
+  <legend>入力</legend>
+  <label>1時間あたりの賃金(円)<input type="number" id="hourly" min="0" step="1" value="1531"></label><br>
+  <label>通常の残業(時間)<input type="number" id="h25" min="0" step="0.5" value="20"></label>
+  <label>月60時間超の残業(時間)<input type="number" id="h50" min="0" step="0.5" value="0"></label><br>
+  <label>深夜の残業(22〜5時、時間)<input type="number" id="hn" min="0" step="0.5" value="0"></label>
+  <label>法定休日の労働(時間)<input type="number" id="hh" min="0" step="0.5" value="0"></label><br>
+  <button type="button" id="go">計算する</button>
+</fieldset>
+<p class="note">深夜の欄は「深夜かつ時間外」の時間を入れてください(通常の残業欄とは重ねず、別に数えます。深夜の残業は 1.5 倍で計算します)。</p>
+<div id="result" aria-live="polite">「計算する」を押すと、ここに結果が出ます。</div>
+
+<h2>よくある疑問</h2>
+<p><b>Q. 定時より少し長く働いただけでも割増になりますか?</b><br>
+A. 割増(25%以上)になるのは、法定労働時間(1日8時間・週40時間)を超えた分です。会社の所定時間が7時間の場合、7〜8時間の間は割増なしの通常の賃金になることがあります(会社の規則による)。</p>
+<p><b>Q. 固定残業代(みなし残業)とは?</b><br>
+A. 一定時間分の残業代を、あらかじめ給与に含めて払う仕組みです。決めた時間を超えた分は、別に払う必要があります。</p>
+<p><b>Q. 計算が合わないと感じたら?</b><br>
+A. まず給与明細と就業規則で、割増率・月給に含める手当・所定労働時間を確認してください。それでも分からない場合は、会社の担当者や、労働基準監督署の総合労働相談コーナーに相談できます。</p>
+
+<p class="note">この記事は一般的な目安の説明です。個別の事情(変形労働時間制・管理監督者など)で結果は変わります。最終的な判断は、会社の規則や専門家にご確認ください。</p>
+<p>関連:<a href="../jikyu/">時給・月給・年収換算ツール</a> / <a href="../timeclock/">勤務時間の打刻ツール</a></p>
+
+<footer>
+  <p>最終更新:2026年12月28日 / <a href="../jikyu/about.html">運営者情報・プライバシー</a> / <a href="../privacy.html">プライバシー</a></p>
+</footer>
+</main>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  $('go').addEventListener('click', function(){
+    var w = parseFloat($('hourly').value), a = parseFloat($('h25').value) || 0,
+        b = parseFloat($('h50').value) || 0, n = parseFloat($('hn').value) || 0,
+        h = parseFloat($('hh').value) || 0, r = $('result');
+    if (!(w > 0) || a < 0 || b < 0 || n < 0 || h < 0) {
+      r.innerHTML = '<span class="err">1時間あたりの賃金は0より大きく、時間は0以上で入力してください。</span>';
+      return;
+    }
+    var p25 = w * 1.25 * a, p50 = w * 1.5 * b, pn = w * 1.5 * n, ph = w * 1.35 * h;
+    var total = p25 + p50 + pn + ph;
+    var f = function(x){ return Math.floor(x).toLocaleString('ja-JP'); };
+    r.innerHTML = '通常の残業(×1.25):' + f(p25) + '円<br>月60時間超(×1.5):' + f(p50) +
+      '円<br>深夜の残業(×1.5):' + f(pn) + '円<br>法定休日(×1.35):' + f(ph) +
+      '円<br><b>合計の目安:' + f(total) + '円</b>(1円未満切り捨て。会社の端数処理で数円ずれることがあります)';
+  });
+})();
+</script>
+</body>
+</html>
