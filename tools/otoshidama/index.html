@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LFBBSSJVWY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LFBBSSJVWY');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お年玉いくら? 相場早見とお札の枚数・年賀状の枚数</title>
+<meta name="description" content="年齢を選ぶだけで、お年玉の相場とひつようなお札の枚数が分かります。年賀状を出す人数から枚数も計算。結果は画像にして家族に送れます。入力内容は送信されません。">
+<link rel="canonical" href="https://lil-tplab.tech/tools/otoshidama/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="お年玉いくら? 相場早見とお札の枚数・年賀状の枚数">
+<meta property="og:description" content="年齢を選ぶだけで、お年玉の相場とひつようなお札の枚数が分かります。結果は画像にして家族に送れます。">
+<meta property="og:url" content="https://lil-tplab.tech/tools/otoshidama/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "お年玉いくら?", "description": "年齢を選ぶだけで、お年玉の相場とひつようなお札の枚数が分かります。年賀状の枚数も計算できます。", "url": "https://lil-tplab.tech/tools/otoshidama/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}</script>
+<meta name="theme-color" content="#c62828">
+<style>
+  :root { --red:#c62828; --ink:#1b1f24; --mute:#5b6570; --line:#e3d6d6; --bg:#fff7f3; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); line-height:1.7; font-size:16px;
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif; }
+  .wrap { max-width:560px; margin:0 auto; padding:16px; }
+  .back { font-size:.85rem; margin:0 0 4px; }
+  .hero { background:var(--red); color:#fff; border-radius:16px; padding:28px 20px; text-align:center; }
+  .hero h1 { font-size:2.2rem; margin:0 0 6px; line-height:1.3; }
+  .hero p { margin:0; font-size:1.05rem; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; margin-top:16px; }
+  .box h2 { font-size:1.1rem; margin:0 0 10px; color:var(--red); }
+  label { display:block; font-size:1rem; margin:8px 0 4px; }
+  select, input[type=number] { width:100%; min-height:48px; font-size:1.1rem; padding:6px 10px; border:1px solid #b9c0c8; border-radius:10px; background:#fff; }
+  .row { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+  .row select { flex:1; }
+  .row .x { width:48px; min-height:48px; font-size:1.2rem; border:1px solid #b9c0c8; background:#fff; border-radius:10px; }
+  .btn { display:block; width:100%; min-height:56px; font-size:1.2rem; font-weight:700; border:0; border-radius:12px; padding:12px; cursor:pointer; margin-top:12px; }
+  .btn.main { background:var(--red); color:#fff; }
+  .btn.sub { background:#fff; color:var(--red); border:2px solid var(--red); }
+  #res { font-size:1.05rem; }
+  #res .big { font-size:2rem; font-weight:800; color:var(--red); line-height:1.3; }
+  table { width:100%; border-collapse:collapse; font-size:1rem; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 4px; text-align:left; }
+  td.n { text-align:right; }
+  .note { font-size:.9rem; color:var(--mute); }
+  #prev { margin-top:12px; }
+  footer { margin:28px 0 8px; text-align:center; font-size:.85rem; color:var(--mute); }
+  footer a { color:var(--mute); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="../">ツール一覧</a></p>
+
+<section class="hero">
+  <h1>お年玉いくら?</h1>
+  <p>年齢を選ぶだけ。お札の枚数まで出ます</p>
+</section>
+
+<section class="box">
+  <h2>① 渡す子を選ぶ</h2>
+  <div id="kids"></div>
+  <button class="btn sub" type="button" id="add">＋ 子どもを追加</button>
+  <label for="lv">金額の目安</label>
+  <select id="lv">
+    <option value="0">控えめ</option>
+    <option value="1" selected>ふつう</option>
+    <option value="2">多め</option>
+  </select>
+</section>
+
+<section class="box" aria-live="polite">
+  <h2>② 結果</h2>
+  <div id="res"></div>
+  <button class="btn main" type="button" id="share">結果を画像にして送る</button>
+  <div id="prev"></div>
+</section>
+
+<section class="box">
+  <h2>③ 年賀状は何枚?</h2>
+  <p class="note" style="margin-top:0">出す人数を入れると、書き損じの予備つきで枚数が出ます。出さない人は0のままにします。</p>
+  <label for="g1">家族・親せき(人)</label><input type="number" id="g1" min="0" max="999" value="0" inputmode="numeric">
+  <label for="g2">お世話になった人(恩師・上司など)</label><input type="number" id="g2" min="0" max="999" value="0" inputmode="numeric">
+  <label for="g3">仕事の取引先</label><input type="number" id="g3" min="0" max="999" value="0" inputmode="numeric">
+  <label for="g4">友人(近況を伝えたい人)</label><input type="number" id="g4" min="0" max="999" value="0" inputmode="numeric">
+  <div id="nen" style="margin-top:12px;font-size:1.05rem"></div>
+</section>
+
+<section class="box">
+  <h2>めやすについて</h2>
+  <p class="note" style="margin:0">金額は、一般によく言われる目安です。地域や家庭で違います。親せき同士で金額をそろえると気まずさが減ります。入力内容は送信されません。</p>
+</section>
+
+<footer><a href="../privacy.html">プライバシー</a></footer>
+</div>
+
+<script src="../share.js"></script>
+<script>
+var APP = "otoshidama";
+// [名前, 控えめ, ふつう, 多め]
+var AGES = [
+  ["未就学児(〜5歳)", 500, 1000, 1000],
+  ["小学1〜3年", 1000, 1000, 2000],
+  ["小学4〜6年", 2000, 3000, 3000],
+  ["中学生", 3000, 5000, 5000],
+  ["高校生", 5000, 5000, 10000],
+  ["大学生・専門学生", 5000, 10000, 10000]
+];
+var MAX = 8, used = false;
+var kids = document.getElementById("kids");
+
+function markUsed() { if (!used) { used = true; AppShare.track("app_use", APP); } }
+function yen(n) { return n.toLocaleString("ja-JP") + "円"; }
+
+function addKid(idx) {
+  if (kids.children.length >= MAX) return;
+  var d = document.createElement("div"); d.className = "row";
+  var h = '<select aria-label="年齢">';
+  AGES.forEach(function (a, i) { h += '<option value="' + i + '"' + (i === (idx || 0) ? " selected" : "") + ">" + a[0] + "</option>"; });
+  d.innerHTML = h + '</select><button class="x" type="button" aria-label="この子を消す">×</button>';
+  d.querySelector("select").addEventListener("change", function () { markUsed(); update(); });
+  d.querySelector(".x").addEventListener("click", function () { if (kids.children.length > 1) { kids.removeChild(d); markUsed(); update(); } });
+  kids.appendChild(d);
+}
+
+function bills(amount) {
+  var o = { m10000: 0, m5000: 0, m1000: 0, c500: 0 };
+  o.m10000 = Math.floor(amount / 10000); amount %= 10000;
+  o.m5000 = Math.floor(amount / 5000); amount %= 5000;
+  o.m1000 = Math.floor(amount / 1000); amount %= 1000;
+  o.c500 = Math.floor(amount / 500);
+  return o;
+}
+
+var last = null;
+function update() {
+  var lv = Number(document.getElementById("lv").value);
+  var items = [], total = 0, b = { m10000: 0, m5000: 0, m1000: 0, c500: 0 };
+  Array.prototype.forEach.call(kids.querySelectorAll("select"), function (s) {
+    var a = AGES[Number(s.value)], amt = a[1 + lv];
+    items.push([a[0], amt]); total += amt;
+    var bb = bills(amt); for (var k in b) b[k] += bb[k];
+  });
+  last = { items: items, total: total, b: b };
+  var h = '<div class="big">合計 ' + yen(total) + '</div><table>';
+  items.forEach(function (it) { h += "<tr><td>" + it[0] + '</td><td class="n">' + yen(it[1]) + "</td></tr>"; });
+  h += "</table><p style=\"margin:10px 0 0\"><b>用意するお札</b><br>";
+  var parts = [];
+  if (b.m10000) parts.push("1万円札 " + b.m10000 + "枚");
+  if (b.m5000) parts.push("5千円札 " + b.m5000 + "枚");
+  if (b.m1000) parts.push("千円札 " + b.m1000 + "枚");
+  if (b.c500) parts.push("500円玉 " + b.c500 + "枚");
+  h += parts.join("<br>") + "<br>ぽち袋 " + items.length + "枚</p>";
+  document.getElementById("res").innerHTML = h;
+}
+
+function nen() {
+  var n = 0;
+  ["g1", "g2", "g3", "g4"].forEach(function (id) {
+    var v = Math.floor(Number(document.getElementById(id).value));
+    if (isFinite(v) && v > 0) n += Math.min(v, 999);
+  });
+  var el = document.getElementById("nen");
+  if (n === 0) { el.innerHTML = '<span class="note">人数を入れると枚数が出ます。</span>'; return; }
+  var spare = Math.max(2, Math.ceil(n * 0.1));
+  el.innerHTML = "出す人 " + n + "人 → <b style=\"font-size:1.4rem;color:#c62828\">" + (n + spare) + "枚</b> を用意<br><span class=\"note\">(書き損じの予備 " + spare + "枚をふくむ)</span>";
+}
+
+document.getElementById("add").addEventListener("click", function () { addKid(); markUsed(); update(); });
+document.getElementById("lv").addEventListener("change", function () { markUsed(); update(); });
+["g1", "g2", "g3", "g4"].forEach(function (id) { document.getElementById(id).addEventListener("input", function () { markUsed(); nen(); }); });
+document.getElementById("share").addEventListener("click", function () {
+  markUsed(); update();
+  var body = last.items.map(function (it) { return it[0] + "  " + yen(it[1]); });
+  var parts = [];
+  if (last.b.m10000) parts.push("1万円札" + last.b.m10000 + "枚");
+  if (last.b.m5000) parts.push("5千円札" + last.b.m5000 + "枚");
+  if (last.b.m1000) parts.push("千円札" + last.b.m1000 + "枚");
+  if (last.b.c500) parts.push("500円玉" + last.b.c500 + "枚");
+  body.push("用意: " + parts.join(" / "));
+  var cv = AppShare.drawCard({ bg: "#fff7f3", fg: "#1b1f24", accent: "#c62828", kicker: "お年玉メモ 2027", big: "合計 " + yen(last.total), bigSize: 110, body: body, foot: "お年玉いくら? lil-tplab.tech/tools/otoshidama/" });
+  AppShare.showPreview(cv, document.getElementById("prev"));
+  AppShare.shareCanvas(cv, "お年玉のメモ。金額はあくまで目安です。", "otoshidama.png", APP);
+});
+
+addKid(1); nen(); update();
+</script>
+</body>
+</html>
