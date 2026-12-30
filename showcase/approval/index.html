@@ -1,40 +1,134 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>承認したものだけ動く作業場｜AIが毎日動かしている装置</title><meta name="description" content="AIに仕事を頼んでも、人が「yes」を押すまで何も実行されない仕組み。"><link rel="canonical" href="https://lil-tplab.tech/showcase/approval/">
-<meta property="og:title" content="承認したものだけ動く作業場｜AIが毎日動かしている装置"><meta property="og:description" content="AIに仕事を頼んでも、人が「yes」を押すまで何も実行されない仕組み。"><meta property="og:type" content="website">
+<link rel="canonical" href="https://lil-tplab.tech/showcase/approval/">
+<title>任せても、勝手には出ない｜街キット</title><meta name="description" content="AIに仕事を頼んでも、人が「yes」を押すまで何も実行されない仕組み。"><meta name="theme-color" content="#ffffff">
 <style>
-:root{--ink:#1d2433;--sub:#5a6477;--bg:#f6f8fb;--card:#fff;--line:#e1e6ee;--acc:#0f766e;--accbg:#e6f5f3;--btn:#0f766e}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
-a{color:var(--acc)}.wrap{max-width:960px;margin:0 auto;padding:0 16px}
-.hero{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;padding:36px 0 30px}
-.hero h1{font-size:clamp(26px,6.4vw,42px);line-height:1.3;margin:0 0 10px}.hero p{margin:4px 0;font-size:16px;opacity:.95}
-.pill{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 12px;font-size:13px;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:1fr;gap:16px;margin:22px 0}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column}
-.card h2{font-size:19px;margin:0 0 4px}.ico{font-size:28px}.one{color:var(--sub);font-size:15px;margin:2px 0 12px}
-.big{font-size:40px;font-weight:700;color:var(--acc);line-height:1.1}.bl{font-size:13px;color:var(--sub);margin-bottom:8px}
-.proof{background:var(--accbg);border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0 12px}
-.proof div{margin:2px 0}.last{font-size:13px;color:var(--sub)}
-svg.bars{width:100%;height:56px;display:block;margin:6px 0 2px}.cap{font-size:12px;color:var(--sub)}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
-.btn{display:inline-block;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;text-align:center}
-.b1{background:var(--btn);color:#fff}.b2{background:#fff;color:var(--acc);border:1px solid var(--acc)}
-h2.sec{font-size:20px;margin:28px 0 8px}ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
-ul.tl{list-style:none;padding:0;display:grid;grid-template-columns:1fr;gap:8px}@media(min-width:600px){ul.tl{grid-template-columns:1fr 1fr}}
-ul.tl a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none}
-footer{padding:26px 0 40px;color:var(--sub);font-size:13px}.crumb{font-size:14px;margin:14px 0}
+:root{--f:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;--y:#f2ff00;--ink:#111;--mute:#55565c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--f);background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;padding-bottom:84px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.top{padding:18px 0 0}.top .frame{background:var(--y);border-radius:32px;padding:12px}
+.top video,.top .poster{width:100%;display:block;border-radius:22px;aspect-ratio:16/9;background:#0b0b10;object-fit:cover}
+.hero{padding:34px 0 40px}
+.hero h1{font-size:clamp(36px,9.6vw,104px);line-height:1.04;margin:0;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.say{margin:28px 0 0;display:flex;flex-direction:column;gap:14px;max-width:560px}
+.bub{align-self:flex-start;background:#eef0f4;border-radius:26px 26px 26px 6px;padding:16px 22px;font-size:clamp(22px,5.6vw,32px);font-weight:700}
+.bub small{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:2px}
+.cur{display:inline-block;width:3px;height:1em;background:var(--ink);vertical-align:-.12em;margin-left:2px;animation:bl 1s steps(1) infinite}
+.done{align-self:flex-end;background:var(--y);color:#000;border:3px solid var(--ink);border-radius:26px 26px 6px 26px;padding:14px 22px;font-size:clamp(22px,5.6vw,32px);font-weight:800;opacity:0;transform:translateY(14px);animation:in .7s .9s forwards cubic-bezier(.2,.8,.2,1)}
+.done small{display:block;font-size:14px;font-weight:700;opacity:.75;margin-bottom:2px}
+@keyframes in{to{opacity:1;transform:none}}@keyframes bl{50%{opacity:0}}
+.go{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:34px}
+.big{background:var(--y);color:#000;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-weight:800;font-size:clamp(20px,5vw,26px);padding:16px 34px;min-height:56px;border-radius:99px;transition:transform .15s,box-shadow .15s;display:inline-flex;align-items:center}
+.big:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.need{font-size:15px;color:var(--mute);margin:0}
+h2{font-size:clamp(30px,8vw,52px);margin:0 0 26px;font-weight:800;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+.sec{padding:20px 0 56px}
+.list{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:900px){.list{grid-template-columns:1fr 1fr 1fr}}
+.d{display:block;border-radius:30px;overflow:hidden;background:var(--c);padding:14px}
+.v{aspect-ratio:4/3;overflow:hidden;border-radius:20px;background:#0b0b10;position:relative}
+.v video,.v img{width:100%;height:100%;object-fit:cover;display:block}
+.d .t{padding:16px 8px 10px}
+.d b{display:block;text-wrap:balance;font-size:clamp(20px,5vw,24px);line-height:1.25;font-weight:800;color:#000}
+.d span{display:block;margin-top:6px;font-size:15px;color:#1a1a1a}
+.d u{display:block;margin-top:12px;font-size:16px;font-weight:800;text-decoration:none;color:#000;min-height:44px;line-height:44px}
+
+.d{display:flex;flex-direction:column}
+.v{aspect-ratio:auto;background:none;border-radius:20px;display:block}
+.win{background:#fff;border-radius:18px;border:3px solid var(--ink);padding:10px 14px 12px;min-height:236px;display:flex;flex-direction:column;justify-content:space-between}
+.dots{display:flex;gap:6px;margin-bottom:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--c);border:2px solid var(--ink)}
+.big2{font-size:clamp(54px,14vw,76px);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#000}
+.big2 small{font-size:20px;letter-spacing:0}
+.win .bars{width:100%;height:64px;margin-top:8px}
+.win .shot{width:100%;height:146px;object-fit:cover;object-position:top;border-radius:10px;border:2px solid #e3e5ea;margin:4px 0}
+.win .cap{font-size:13px;color:#33343a;margin-top:6px}.win .cap b{font-size:20px;color:#000}
+.buy{display:flex;align-items:center;justify-content:center;margin-top:14px;background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:99px;min-height:52px;font-weight:800;font-size:18px;color:#000;transition:transform .15s,box-shadow .15s}
+.buy:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.d .t{display:flex;flex-direction:column;flex:1}.d .t .buy{margin-top:auto}.d .t span{margin-bottom:14px}
+.num{font-size:clamp(72px,22vw,160px);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.unit{font-size:clamp(18px,4.4vw,26px);font-weight:800;margin-top:6px}
+.panel{background:var(--c,var(--y));border-radius:36px;padding:26px;display:grid;gap:22px;grid-template-columns:1fr;align-items:center}
+@media(min-width:900px){.panel{grid-template-columns:1fr 1fr;padding:44px;gap:44px}}
+.panel p{margin:0;font-size:clamp(20px,4.8vw,28px);font-weight:800;color:#000}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:#f3f4f7;border-radius:22px;padding:16px 20px 16px 62px;position:relative;font-size:clamp(17px,4.4vw,22px);font-weight:700}
+.steps li:before{content:counter(s);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--c,var(--y));display:grid;place-items:center;font-weight:800;border:2px solid var(--ink)}
+.bars{width:100%;height:80px;display:block}
+.cap{font-size:13px;color:#222}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 10px;margin:0 -22px}
+.shots button{flex:0 0 auto;width:min(58vw,210px);border:0;padding:0;border-radius:22px;overflow:hidden;scroll-snap-align:start;background:#fff;cursor:zoom-in;box-shadow:0 8px 24px -10px #0006}
+.shots img{display:block;width:100%;height:auto}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.zoomable{cursor:zoom-in}
+.lb{position:fixed;inset:0;background:#fffe;display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:18px;box-shadow:0 20px 60px -20px #000a}
+.lb button{position:absolute;top:12px;right:12px;min-width:48px;min-height:48px;border-radius:99px;border:3px solid var(--ink);background:var(--y);font-weight:800;font-size:18px;padding:0 18px}
+.how{font-size:15px;color:var(--mute);margin:16px 0 0}
+.crumb{display:inline-flex;align-items:center;min-height:48px;font-weight:800;font-size:16px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fffe;backdrop-filter:blur(8px);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;justify-content:center;align-items:center;z-index:20;border-top:2px solid var(--ink)}
+.bar .big{padding:10px 26px;font-size:18px;min-height:48px;box-shadow:3px 3px 0 var(--ink)}
+.stop{border:2px solid var(--ink);background:#fff;border-radius:99px;min-height:48px;padding:0 16px;font-weight:800;font-size:15px;cursor:pointer}
+.note{display:inline-flex;align-items:center;min-height:48px;font-weight:800;text-decoration:underline}
+footer{color:var(--mute);padding:20px 0 40px;text-align:center;font-size:14px}footer a{color:var(--ink);margin:0 8px;text-decoration:underline;display:inline-block;min-height:44px;line-height:44px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.paused *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.done{opacity:1;transform:none;animation:none}.cur{animation:none}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFBBSSJVWY"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-LFBBSSJVWY');</script>
-</head><body><header class="hero"><div class="wrap"><span class="pill">✅ 装置のページ・最終更新 2026-12-30</span><h1>承認したものだけ動く作業場</h1><p>AIに仕事を頼んでも、人が「yes」を押すまで何も実行されない仕組み。</p></div></header>
-<main class="wrap"><div class="crumb"><a href="./../">← 装置の一覧へ</a></div>
-<h2 class="sec">① 何をする装置か</h2><div class="box">AIに仕事を頼んでも、人が「yes」を押すまで何も実行されない仕組み。</div>
-<h2 class="sec">② 使う場面</h2><div class="box">AIに任せたいけれど、勝手に投稿・課金・送信されるのが怖い一人仕事の人。</div>
-<h2 class="sec">③ 使い方(3ステップ)</h2><ol class="steps"><li>AIが「この作業をやりたい」と依頼を書く</li><li>人が内容を見て「yes」を押す</li><li>承認された依頼だけが動き、結果がファイルに残る</li></ol>
-<h2 class="sec">④ 実際の成果物</h2><div class="box">依頼ごとに「題・承認した日時・実行結果」が1ファイルで残ります。あとから全部読み返せます。</div>
-<h2 class="sec">⑤ 動いている証拠</h2><div class="card"><div class="big">2,177</div><div class="bl">過去30日に実行された依頼(件)</div><svg class="bars" viewBox="0 0 300 56" role="img" aria-label="過去30日の1日あたりの実行件数(最大137)"><title>過去30日の1日あたりの実行件数</title><rect x="1.0" y="54.0" width="8.0" height="2.0" rx="1.5" fill="#0f766e"/><rect x="11.0" y="54.0" width="8.0" height="2.0" rx="1.5" fill="#cfd8e3"/><rect x="21.0" y="45.0" width="8.0" height="11.0" rx="1.5" fill="#0f766e"/><rect x="31.0" y="37.8" width="8.0" height="18.2" rx="1.5" fill="#0f766e"/><rect x="41.0" y="32.8" width="8.0" height="23.2" rx="1.5" fill="#0f766e"/><rect x="51.0" y="36.3" width="8.0" height="19.7" rx="1.5" fill="#0f766e"/><rect x="61.0" y="30.6" width="8.0" height="25.4" rx="1.5" fill="#0f766e"/><rect x="71.0" y="43.9" width="8.0" height="12.1" rx="1.5" fill="#0f766e"/><rect x="81.0" y="53.0" width="8.0" height="3.0" rx="1.5" fill="#0f766e"/><rect x="91.0" y="44.2" width="8.0" height="11.8" rx="1.5" fill="#0f766e"/><rect x="101.0" y="23.7" width="8.0" height="32.3" rx="1.5" fill="#0f766e"/><rect x="111.0" y="31.7" width="8.0" height="24.3" rx="1.5" fill="#0f766e"/><rect x="121.0" y="21.5" width="8.0" height="34.5" rx="1.5" fill="#0f766e"/><rect x="131.0" y="18.0" width="8.0" height="38.0" rx="1.5" fill="#0f766e"/><rect x="141.0" y="18.8" width="8.0" height="37.2" rx="1.5" fill="#0f766e"/><rect x="151.0" y="18.8" width="8.0" height="37.2" rx="1.5" fill="#0f766e"/><rect x="161.0" y="20.7" width="8.0" height="35.3" rx="1.5" fill="#0f766e"/><rect x="171.0" y="24.1" width="8.0" height="31.9" rx="1.5" fill="#0f766e"/><rect x="181.0" y="5.5" width="8.0" height="50.5" rx="1.5" fill="#0f766e"/><rect x="191.0" y="10.5" width="8.0" height="45.5" rx="1.5" fill="#0f766e"/><rect x="201.0" y="20.3" width="8.0" height="35.7" rx="1.5" fill="#0f766e"/><rect x="211.0" y="15.4" width="8.0" height="40.6" rx="1.5" fill="#0f766e"/><rect x="221.0" y="47.3" width="8.0" height="8.7" rx="1.5" fill="#0f766e"/><rect x="231.0" y="26.8" width="8.0" height="29.2" rx="1.5" fill="#0f766e"/><rect x="241.0" y="4.0" width="8.0" height="52.0" rx="1.5" fill="#0f766e"/><rect x="251.0" y="7.0" width="8.0" height="49.0" rx="1.5" fill="#0f766e"/><rect x="261.0" y="30.6" width="8.0" height="25.4" rx="1.5" fill="#0f766e"/><rect x="271.0" y="16.5" width="8.0" height="39.5" rx="1.5" fill="#0f766e"/><rect x="281.0" y="5.1" width="8.0" height="50.9" rx="1.5" fill="#0f766e"/><rect x="291.0" y="52.2" width="8.0" height="3.8" rx="1.5" fill="#0f766e"/></svg><div class="cap">過去30日の1日あたりの実行件数(棒が高い日ほど多い)</div>
-<div class="proof"><div>・うち完了 1,881件(約86%)</div><div>・記録の累計 3,836件(最初の記録 2026-10-01)</div></div><div class="last">最終実行日: 2026-12-30</div></div>
-<div class="box"><strong>数字の取り方</strong><br>街の承認記録(依頼ごとの実行時刻・結果)を、実行された日ごとに数えています。毎日自動で数え直しています(AIは使っていません)。</div>
-<h2 class="sec">⑥ 作り方を読む</h2><p><a class="btn b1" href="https://note.com/teppei_lil_white/n/ne20fba2570b3" target="_blank" rel="noopener">作り方をnoteで読む(有料)</a></p>
-</main><footer><div class="wrap"><a href="../">装置の一覧</a> ・ <a href="../../tools/privacy.html">プライバシー</a></div></footer></body></html>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "100f0cbkesu");
+</script>
+</head><body>
+<main class="wrap">
+<a class="crumb" href="../" data-cta="back">‹ 一覧にもどる</a>
+<section class="sec" style="--c:#4dff8f;padding-top:6px" data-section data-part="d_approval_top"><h1 style="font-size:clamp(34px,9vw,72px);line-height:1.08;margin:0 0 22px;font-weight:800;letter-spacing:-.03em;text-wrap:balance">任せても、勝手には出ない</h1>
+<div class="panel"><button type="button" class="v zoomable" style="border:0;padding:0;border-radius:26px" data-zoom="../media/approval.jpg" data-alt="承認したものだけ動く作業場" data-part="img_approval" aria-label="画像を拡大"><video src="../media/approval.mp4" poster="../media/approval.jpg" muted loop playsinline preload="none" data-loop="1" data-part="d_approval" ></video></button>
+<div><p>AIに仕事を頼んでも、人が「yes」を押すまで何も実行されない仕組み。</p></div></div></section>
+<section class="sec" style="--c:#4dff8f" data-section data-part="d_approval_steps"><h2>使い方は3つだけ</h2><ol class="steps"><li>AIが「この作業をやりたい」と依頼を書く</li><li>人が内容を見て「yes」を押す</li><li>承認された依頼だけが動き、結果がファイルに残る</li></ol></section>
+<section class="sec" style="--c:#4dff8f" data-section data-part="d_approval_proof"><h2>動いている証拠</h2><div class="panel"><div><div class="num" data-to="2177">2,177</div><div class="unit">過去30日に実行された依頼(件)</div></div><div><svg class="bars" viewBox="0 0 300 80" role="img" aria-label="過去30日の1日あたりの実行件数(最大137)"><rect x="1.0" y="77.0" width="8.0" height="3.0" rx="2" fill="#111" opacity="1"/><rect x="11.0" y="77.0" width="8.0" height="3.0" rx="2" fill="#111" opacity="0.15"/><rect x="21.0" y="63.9" width="8.0" height="16.1" rx="2" fill="#111" opacity="1"/><rect x="31.0" y="53.4" width="8.0" height="26.6" rx="2" fill="#111" opacity="1"/><rect x="41.0" y="46.2" width="8.0" height="33.8" rx="2" fill="#111" opacity="1"/><rect x="51.0" y="51.2" width="8.0" height="28.8" rx="2" fill="#111" opacity="1"/><rect x="61.0" y="42.8" width="8.0" height="37.2" rx="2" fill="#111" opacity="1"/><rect x="71.0" y="62.2" width="8.0" height="17.8" rx="2" fill="#111" opacity="1"/><rect x="81.0" y="75.6" width="8.0" height="4.4" rx="2" fill="#111" opacity="1"/><rect x="91.0" y="62.8" width="8.0" height="17.2" rx="2" fill="#111" opacity="1"/><rect x="101.0" y="32.8" width="8.0" height="47.2" rx="2" fill="#111" opacity="1"/><rect x="111.0" y="44.5" width="8.0" height="35.5" rx="2" fill="#111" opacity="1"/><rect x="121.0" y="29.5" width="8.0" height="50.5" rx="2" fill="#111" opacity="1"/><rect x="131.0" y="24.5" width="8.0" height="55.5" rx="2" fill="#111" opacity="1"/><rect x="141.0" y="25.6" width="8.0" height="54.4" rx="2" fill="#111" opacity="1"/><rect x="151.0" y="25.6" width="8.0" height="54.4" rx="2" fill="#111" opacity="1"/><rect x="161.0" y="28.4" width="8.0" height="51.6" rx="2" fill="#111" opacity="1"/><rect x="171.0" y="33.4" width="8.0" height="46.6" rx="2" fill="#111" opacity="1"/><rect x="181.0" y="6.2" width="8.0" height="73.8" rx="2" fill="#111" opacity="1"/><rect x="191.0" y="13.4" width="8.0" height="66.6" rx="2" fill="#111" opacity="1"/><rect x="201.0" y="27.9" width="8.0" height="52.1" rx="2" fill="#111" opacity="1"/><rect x="211.0" y="20.6" width="8.0" height="59.4" rx="2" fill="#111" opacity="1"/><rect x="221.0" y="67.2" width="8.0" height="12.8" rx="2" fill="#111" opacity="1"/><rect x="231.0" y="37.3" width="8.0" height="42.7" rx="2" fill="#111" opacity="1"/><rect x="241.0" y="4.0" width="8.0" height="76.0" rx="2" fill="#111" opacity="1"/><rect x="251.0" y="8.4" width="8.0" height="71.6" rx="2" fill="#111" opacity="1"/><rect x="261.0" y="42.8" width="8.0" height="37.2" rx="2" fill="#111" opacity="1"/><rect x="271.0" y="22.3" width="8.0" height="57.7" rx="2" fill="#111" opacity="1"/><rect x="281.0" y="5.7" width="8.0" height="74.3" rx="2" fill="#111" opacity="1"/><rect x="291.0" y="74.5" width="8.0" height="5.5" rx="2" fill="#111" opacity="1"/></svg><div class="cap">過去30日の1日あたりの実行件数</div><p class="how">街の承認記録(依頼ごとの実行時刻・結果)を、実行された日ごとに数えています。毎日自動で数え直しています(AIは使っていません)。最終実行日 2026-12-30</p></div></div></section>
+<section class="sec" data-section data-part="d_approval_out"><h2>残るもの</h2><p style="font-size:clamp(17px,4.4vw,22px);font-weight:700;margin:0">依頼ごとに「題・承認した日時・実行結果」が1ファイルで残ります。あとから全部読み返せます。</p></section>
+<section class="sec" data-section data-part="d_approval_cta"><div class="panel" style="--c:var(--y)"><p>これを、自分のMacで動かせます。</p><div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><a class="big" data-cta="cta_approval" href="https://coconala.com/services/4496977">街キットを見る</a><a class="note" data-cta="note_approval" href="https://note.com/teppei_lil_white/n/ne20fba2570b3" target="_blank" rel="noopener">作り方をnoteで読む(有料)</a></div></div></section>
+</main><footer><div class="wrap">2026-12-30更新 ・ <a href="../../tools/privacy.html">プライバシー</a><a href="../../tools/">無料ツール</a></div></footer>
+<div class="bar"><a class="big" data-cta="cta_bar" href="https://coconala.com/services/4496977">街キットを見る</a><button class="stop" id="stop" type="button" aria-pressed="false">動きを止める</button></div>
+<div class="lb" id="lb" role="dialog" aria-label="拡大表示"><img src="" alt=""><button type="button" aria-label="閉じる">閉じる</button></div>
+<script>
+(function(){
+var G=window.gtag||function(){};
+function ev(n,p){try{G('event',n,p)}catch(x){}}
+// 動きを止める/再生
+var stopped=false,sb=document.getElementById('stop');
+function vids(){return document.querySelectorAll('video[data-loop]')}
+function setStop(s){stopped=s;document.body.classList.toggle('paused',s);vids().forEach(function(v){s?v.pause():inView(v)&&v.play().catch(function(){})});if(sb){sb.textContent=s?'動きを再生':'動きを止める';sb.setAttribute('aria-pressed',s)}ev('motion_toggle',{part_id:'stop_button',state:s?'stopped':'playing'})}
+if(sb)sb.addEventListener('click',function(){setStop(!stopped)});
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function inView(el){var r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
+// 画面に入った動画だけ再生(重さ対策)
+var vio=new IntersectionObserver(function(es){es.forEach(function(x){var v=x.target;if(x.isIntersecting){if(!stopped&&!reduce)v.play().catch(function(){})}else v.pause()})},{threshold:.25});
+vids().forEach(function(v){vio.observe(v)});
+// 動画の進み具合(25/50/75/100%)
+document.querySelectorAll('video[data-part]').forEach(function(v){var got={};
+ v.addEventListener('timeupdate',function(){if(!v.duration)return;var p=v.currentTime/v.duration*100;[25,50,75,100].forEach(function(t){if(p>=t-(t==100?1:0)&&!got[t]){got[t]=1;ev('video_progress',{part_id:v.dataset.part,percent:t})}})});
+ v.addEventListener('ended',function(){got={}});v.addEventListener('seeked',function(){});
+});
+// 見えた部品
+var sio=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&!x.target.dataset.seen){x.target.dataset.seen=1;ev('section_view',{part_id:x.target.dataset.part})}})},{threshold:.4});
+document.querySelectorAll('[data-section]').forEach(function(s){sio.observe(s)});
+// スクロール深さ
+var sd={};addEventListener('scroll',function(){var h=document.documentElement,p=(scrollY+innerHeight)/h.scrollHeight*100;[25,50,75,100].forEach(function(t){if(p>=t-2&&!sd[t]){sd[t]=1;ev('scroll_depth',{percent:t,page:location.pathname})}})},{passive:true});
+// ボタン
+document.addEventListener('click',function(e){var a=e.target.closest('[data-cta]');if(a)ev('cta_click',{part_id:a.dataset.cta,article_id:a.dataset.article||'',link_url:a.getAttribute('href')||''});
+ var z=e.target.closest('[data-zoom]');if(z){var lb=document.getElementById('lb');lb.querySelector('img').src=z.dataset.zoom;lb.querySelector('img').alt=z.dataset.alt||'';lb.classList.add('on');lb.dataset.last=z.dataset.part||'';ev('image_zoom',{part_id:z.dataset.part||'',image:z.dataset.zoom});lb.querySelector('button').focus()}
+ if(e.target.closest('#lb')){document.getElementById('lb').classList.remove('on')}});
+addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
+// 数字のカウントアップ
+var nio=new IntersectionObserver(function(es){es.forEach(function(x){var el=x.target;if(x.isIntersecting&&!el.dataset.done){el.dataset.done=1;var to=+el.dataset.to;if(reduce){el.textContent=to.toLocaleString('en-US');return}var t0=performance.now(),D=1400;(function s(n){var p=Math.min(1,(n-t0)/D),k=1-Math.pow(1-p,4);el.textContent=Math.round(to*k).toLocaleString('en-US');if(p<1)requestAnimationFrame(s)})(t0)}})},{threshold:.4});
+document.querySelectorAll('.num[data-to]').forEach(function(n){n.textContent='0';nio.observe(n)});
+})();
+</script></body></html>

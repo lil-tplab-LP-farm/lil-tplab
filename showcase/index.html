@@ -1,85 +1,133 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AIが毎日動かしている装置｜実際の数字つきで公開</title><meta name="description" content="AIが毎日動かしている自動化装置を、動く画面と実際の数字で公開。作り方はnoteで読めます。"><link rel="canonical" href="https://lil-tplab.tech/showcase/">
-<meta property="og:title" content="AIが毎日動かしている装置｜実際の数字つきで公開"><meta property="og:description" content="AIが毎日動かしている自動化装置を、動く画面と実際の数字で公開。"><meta property="og:type" content="website"><meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://lil-tplab.tech/showcase/">
+<title>一言たのむ。朝には、できてる。｜街キット</title><meta name="description" content="「サイト作って」と一言。寝ている間にAIが作って公開まで。その仕組みをそのまま使える街キット。"><meta name="theme-color" content="#ffffff">
 <style>
-:root{--f:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--f);background:#000;color:#f5f5f7;-webkit-font-smoothing:antialiased}
+:root{--f:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;--y:#f2ff00;--ink:#111;--mute:#55565c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--f);background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;padding-bottom:84px}
 a{color:inherit;text-decoration:none}
-.hero{min-height:88svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden}
-.hero h1{font-size:clamp(40px,11vw,104px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
-.hero h1 span{background:linear-gradient(90deg,#30d158,#ff9f0a,#ff375f,#7d7aff,#0a84ff);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sl 6s linear infinite}
-@keyframes sl{to{background-position:200% 0}}
-.hero p{font-size:clamp(18px,4.6vw,28px);margin:18px 0 0;color:#a1a1a6;font-weight:600}
-.dots{display:flex;gap:10px;margin-top:34px}.dots a{width:44px;height:44px;border-radius:50%;background:var(--c);display:block;transition:transform .25s}.dots a:hover{transform:scale(1.2)}
-.dots a{animation:bob 2.4s ease-in-out infinite}.dots a:nth-child(2){animation-delay:.2s}.dots a:nth-child(3){animation-delay:.4s}.dots a:nth-child(4){animation-delay:.6s}.dots a:nth-child(5){animation-delay:.8s}.dots a:nth-child(6){animation-delay:1s}
-@keyframes bob{50%{transform:translateY(-10px)}}
-.dev{min-height:100svh;display:flex;align-items:center;padding:56px 20px;overflow:hidden}
-.dev.lt{background:#f5f5f7;color:#1d1d1f}.dev.dk{background:#000;color:#f5f5f7}
-.in{max-width:1100px;width:100%;margin:0 auto;display:grid;gap:30px;align-items:center;grid-template-columns:1fr}
-@media(min-width:900px){.in{grid-template-columns:1fr 1fr;gap:60px}.dev:nth-of-type(even) .tx{order:2}}
-.in>*{min-width:0}
-.tx h2{font-size:clamp(32px,8.6vw,50px);line-height:1.12;margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
-.tx .sub{font-size:clamp(18px,4.4vw,26px);margin:14px 0 0;font-weight:600;opacity:.7}
-.num{font-size:clamp(64px,19vw,140px);font-weight:800;line-height:1;margin:26px 0 0;color:var(--c);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.unit{font-size:clamp(18px,4.4vw,26px);font-weight:700;margin-top:6px}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;align-items:center}
-.pill{display:inline-block;background:var(--c);color:var(--t);padding:15px 30px;border-radius:99px;font-weight:800;font-size:18px;transition:transform .2s}.pill:hover{transform:scale(1.05)}
-.lnk{font-weight:700;font-size:18px;color:var(--c);padding:10px 6px}
-.vid{border-radius:36px;overflow:hidden;background:#0b0b10;aspect-ratio:1/1;width:100%;max-width:520px;margin:0 auto;box-shadow:0 30px 80px -20px var(--c)}
-.vid video{width:100%;height:100%;display:block;object-fit:cover}
-.rv{opacity:0;transform:translateY(46px) scale(.96);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
-.rv2{transition-delay:.15s}
-.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 24px;margin:0 -20px;-webkit-overflow-scrolling:touch}
-.row::-webkit-scrollbar{display:none}
-.row a{flex:0 0 auto;width:min(62vw,230px);scroll-snap-align:center;border-radius:28px;overflow:hidden;box-shadow:0 14px 40px -14px #0008;background:#fff;transition:transform .25s}.row a:hover{transform:translateY(-6px)}
-.row img{display:block;width:100%;height:auto}
-.rowwrap{grid-column:1/-1}
-footer{background:#000;color:#6e6e73;padding:34px 20px 50px;text-align:center;font-size:14px}footer a{color:#a1a1a6;margin:0 8px}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero h1 span,.dots a{animation:none}}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.top{padding:18px 0 0}.top .frame{background:var(--y);border-radius:32px;padding:12px}
+.top video,.top .poster{width:100%;display:block;border-radius:22px;aspect-ratio:16/9;background:#0b0b10;object-fit:cover}
+.hero{padding:34px 0 40px}
+.cap0{margin:14px 4px 0;font-size:clamp(17px,4.4vw,22px);font-weight:800}.cap0 b{font-size:1.5em;letter-spacing:-.02em}.cap0 span{display:block;font-size:15px;font-weight:600;color:var(--mute);margin-top:2px}
+.hero h1{font-size:clamp(36px,9.6vw,104px);line-height:1.04;margin:0;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.say{margin:28px 0 0;display:flex;flex-direction:column;gap:14px;max-width:560px}
+.bub{align-self:flex-start;background:#eef0f4;border-radius:26px 26px 26px 6px;padding:16px 22px;font-size:clamp(22px,5.6vw,32px);font-weight:700}
+.bub small{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:2px}
+.cur{display:inline-block;width:3px;height:1em;background:var(--ink);vertical-align:-.12em;margin-left:2px;animation:bl 1s steps(1) infinite}
+.done{align-self:flex-end;background:var(--y);color:#000;border:3px solid var(--ink);border-radius:26px 26px 6px 26px;padding:14px 22px;font-size:clamp(22px,5.6vw,32px);font-weight:800;opacity:0;transform:translateY(14px);animation:in .7s .9s forwards cubic-bezier(.2,.8,.2,1)}
+.done small{display:block;font-size:14px;font-weight:700;opacity:.75;margin-bottom:2px}
+@keyframes in{to{opacity:1;transform:none}}@keyframes bl{50%{opacity:0}}
+.go{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:34px}
+.big{background:var(--y);color:#000;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-weight:800;font-size:clamp(20px,5vw,26px);padding:16px 34px;min-height:56px;border-radius:99px;transition:transform .15s,box-shadow .15s;display:inline-flex;align-items:center}
+.big:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.need{font-size:15px;color:var(--mute);margin:0}
+h2{font-size:clamp(30px,8vw,52px);margin:0 0 26px;font-weight:800;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+.sec{padding:20px 0 56px}
+.list{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:900px){.list{grid-template-columns:1fr 1fr 1fr}}
+.d{display:block;border-radius:30px;overflow:hidden;background:var(--c);padding:14px}
+.v{aspect-ratio:4/3;overflow:hidden;border-radius:20px;background:#0b0b10;position:relative}
+.v video,.v img{width:100%;height:100%;object-fit:cover;display:block}
+.d .t{padding:16px 8px 10px}
+.d b{display:block;text-wrap:balance;font-size:clamp(20px,5vw,24px);line-height:1.25;font-weight:800;color:#000}
+.d span{display:block;margin-top:6px;font-size:15px;color:#1a1a1a}
+.d u{display:block;margin-top:12px;font-size:16px;font-weight:800;text-decoration:none;color:#000;min-height:44px;line-height:44px}
+
+.d{display:flex;flex-direction:column}
+.v{aspect-ratio:auto;background:none;border-radius:20px;display:block}
+.win{background:#fff;border-radius:18px;border:3px solid var(--ink);padding:10px 14px 12px;min-height:236px;display:flex;flex-direction:column;justify-content:space-between}
+.dots{display:flex;gap:6px;margin-bottom:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--c);border:2px solid var(--ink)}
+.big2{font-size:clamp(54px,14vw,76px);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#000}
+.big2 small{font-size:20px;letter-spacing:0}
+.win .bars{width:100%;height:64px;margin-top:8px}
+.win .shot{width:100%;height:146px;object-fit:cover;object-position:top;border-radius:10px;border:2px solid #e3e5ea;margin:4px 0}
+.win .cap{font-size:13px;color:#33343a;margin-top:6px}.win .cap b{font-size:20px;color:#000}
+.buy{display:flex;align-items:center;justify-content:center;margin-top:14px;background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:99px;min-height:52px;font-weight:800;font-size:18px;color:#000;transition:transform .15s,box-shadow .15s}
+.buy:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.d .t{display:flex;flex-direction:column;flex:1}.d .t .buy{margin-top:auto}.d .t span{margin-bottom:14px}
+.num{font-size:clamp(72px,22vw,160px);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.unit{font-size:clamp(18px,4.4vw,26px);font-weight:800;margin-top:6px}
+.panel{background:var(--c,var(--y));border-radius:36px;padding:26px;display:grid;gap:22px;grid-template-columns:1fr;align-items:center}
+@media(min-width:900px){.panel{grid-template-columns:1fr 1fr;padding:44px;gap:44px}}
+.panel p{margin:0;font-size:clamp(20px,4.8vw,28px);font-weight:800;color:#000}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:#f3f4f7;border-radius:22px;padding:16px 20px 16px 62px;position:relative;font-size:clamp(17px,4.4vw,22px);font-weight:700}
+.steps li:before{content:counter(s);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--c,var(--y));display:grid;place-items:center;font-weight:800;border:2px solid var(--ink)}
+.bars{width:100%;height:80px;display:block}
+.cap{font-size:13px;color:#222}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 10px;margin:0 -22px}
+.shots button{flex:0 0 auto;width:min(58vw,210px);border:0;padding:0;border-radius:22px;overflow:hidden;scroll-snap-align:start;background:#fff;cursor:zoom-in;box-shadow:0 8px 24px -10px #0006}
+.shots img{display:block;width:100%;height:auto}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.zoomable{cursor:zoom-in}
+.lb{position:fixed;inset:0;background:#fffe;display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:18px;box-shadow:0 20px 60px -20px #000a}
+.lb button{position:absolute;top:12px;right:12px;min-width:48px;min-height:48px;border-radius:99px;border:3px solid var(--ink);background:var(--y);font-weight:800;font-size:18px;padding:0 18px}
+.how{font-size:15px;color:var(--mute);margin:16px 0 0}
+.crumb{display:inline-flex;align-items:center;min-height:48px;font-weight:800;font-size:16px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fffe;backdrop-filter:blur(8px);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;justify-content:center;align-items:center;z-index:20;border-top:2px solid var(--ink)}
+.bar .big{padding:10px 26px;font-size:18px;min-height:48px;box-shadow:3px 3px 0 var(--ink)}
+.stop{border:2px solid var(--ink);background:#fff;border-radius:99px;min-height:48px;padding:0 16px;font-weight:800;font-size:15px;cursor:pointer}
+.note{display:inline-flex;align-items:center;min-height:48px;font-weight:800;text-decoration:underline}
+footer{color:var(--mute);padding:20px 0 40px;text-align:center;font-size:14px}footer a{color:var(--ink);margin:0 8px;text-decoration:underline;display:inline-block;min-height:44px;line-height:44px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.paused *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.done{opacity:1;transform:none;animation:none}.cur{animation:none}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFBBSSJVWY"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-LFBBSSJVWY');</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "100f0cbkesu");
+</script>
 </head><body>
-<header class="hero"><h1>毎日動く<span>装置6つ</span></h1><p>本物の数字つき</p>
-<nav class="dots" aria-label="装置へ移動"><a href="#approval" style="--c:#30d158" aria-label="承認したものだけ動く作業場"></a><a href="#blog" style="--c:#ff9f0a" aria-label="ブログの自動生成と紹介投稿"></a><a href="#sns" style="--c:#ff375f" aria-label="Instagram・Threadsの自動投稿"></a><a href="#error" style="--c:#ff453a" aria-label="エラーの自動診断"></a><a href="#seo" style="--c:#7d7aff" aria-label="検索順位の見張りとタイトル自動直し"></a><a href="#tools" style="--c:#0a84ff" aria-label="無料の計算ツールサイトの量産"></a></nav></header>
-<section class="dev dk" id="approval" style="--c:#30d158;--t:#111"><div class="in">
-<div class="tx rv"><h2>押すまで動かない</h2><p class="sub">AIは承認されたことだけやる</p>
-<div class="num" data-to="2177">2,177</div><div class="unit">件・直近30日</div>
-<div class="btns"><a class="pill" href="approval/">詳しく</a><a class="lnk" href="https://note.com/teppei_lil_white/n/ne20fba2570b3" target="_blank" rel="noopener">note ›</a></div></div>
-<div class="vid rv rv2"><video src="media/approval.mp4" poster="media/approval.jpg" muted loop playsinline preload="none" aria-label="承認したものだけ動く作業場の動いている様子"></video></div>
-</div></section><section class="dev lt" id="blog" style="--c:#ff9f0a;--t:#111"><div class="in">
-<div class="tx rv"><h2>記事は自動で出る</h2><p class="sub">書く→公開→紹介まで</p>
-<div class="num" data-to="55">55</div><div class="unit">本の記事</div>
-<div class="btns"><a class="pill" href="blog/">詳しく</a><a class="lnk" href="https://note.com/teppei_lil_white/n/n055374ed02a9" target="_blank" rel="noopener">note ›</a></div></div>
-<div class="vid rv rv2"><video src="media/blog.mp4" poster="media/blog.jpg" muted loop playsinline preload="none" aria-label="ブログの自動生成と紹介投稿の動いている様子"></video></div>
-</div></section><section class="dev dk" id="sns" style="--c:#ff375f;--t:#fff"><div class="in">
-<div class="tx rv"><h2>投稿は毎日自動</h2><p class="sub">文も時刻もAIにおまかせ</p>
-<div class="num" data-to="395">395</div><div class="unit">回投稿</div>
-<div class="btns"><a class="pill" href="sns/">詳しく</a><a class="lnk" href="https://note.com/teppei_lil_white/n/nf373b7b4dff5" target="_blank" rel="noopener">note ›</a></div></div>
-<div class="vid rv rv2"><video src="media/sns.mp4" poster="media/sns.jpg" muted loop playsinline preload="none" aria-label="Instagram・Threadsの自動投稿の動いている様子"></video></div>
-</div></section><section class="dev lt" id="error" style="--c:#ff453a;--t:#fff"><div class="in">
-<div class="tx rv"><h2>止まったら自動診断</h2><p class="sub">原因と直し案をレポートに</p>
-<div class="num" data-to="94">94</div><div class="unit">件のレポート</div>
-<div class="btns"><a class="pill" href="error/">詳しく</a><a class="lnk" href="https://note.com/teppei_lil_white/n/nf7dcea5c6e32" target="_blank" rel="noopener">note ›</a></div></div>
-<div class="vid rv rv2"><video src="media/error.mp4" poster="media/error.jpg" muted loop playsinline preload="none" aria-label="エラーの自動診断の動いている様子"></video></div>
-</div></section><section class="dev dk" id="seo" style="--c:#7d7aff;--t:#fff"><div class="in">
-<div class="tx rv"><h2>順位を毎日見張る</h2><p class="sub">毎週1件タイトルを自動で試す</p>
-<div class="num" data-to="26">26</div><div class="unit">件の改善案</div>
-<div class="btns"><a class="pill" href="seo/">詳しく</a><a class="lnk" href="https://note.com/teppei_lil_white/n/nedc7dd356544" target="_blank" rel="noopener">note ›</a></div></div>
-<div class="vid rv rv2"><video src="media/seo.mp4" poster="media/seo.jpg" muted loop playsinline preload="none" aria-label="検索順位の見張りとタイトル自動直しの動いている様子"></video></div>
-</div></section><section class="dev lt" id="tools" style="--c:#0a84ff;--t:#fff"><div class="in">
-<div class="tx rv"><h2>ツールを量産</h2><p class="sub">触れる本物がここにも</p>
-<div class="num" data-to="14">14</div><div class="unit">本公開中</div>
-<div class="btns"><a class="pill" href="tools/">詳しく</a><a class="lnk" href="https://note.com/teppei_lil_white/n/n5b925a90861f" target="_blank" rel="noopener">note ›</a></div></div>
-<div class="vid rv rv2"><video src="media/tools.mp4" poster="media/tools.jpg" muted loop playsinline preload="none" aria-label="無料の計算ツールサイトの量産の動いている様子"></video></div><div class="rowwrap rv"><div class="row"><a href="https://lil-tplab.tech/tools/zangyo/" target="_blank" rel="noopener"><img src="media/tool_zangyo.jpg" alt="残業代の計算" loading="lazy" width="390" height="560"></a><a href="https://lil-tplab.tech/tools/jikyu/" target="_blank" rel="noopener"><img src="media/tool_jikyu.jpg" alt="時給の計算" loading="lazy" width="390" height="560"></a><a href="https://lil-tplab.tech/tools/zei/" target="_blank" rel="noopener"><img src="media/tool_zei.jpg" alt="税の計算" loading="lazy" width="390" height="560"></a><a href="https://lil-tplab.tech/tools/warikan/" target="_blank" rel="noopener"><img src="media/tool_warikan.jpg" alt="割り勘の計算" loading="lazy" width="390" height="560"></a><a href="https://lil-tplab.tech/tools/wareki/" target="_blank" rel="noopener"><img src="media/tool_wareki.jpg" alt="和暦の変換" loading="lazy" width="390" height="560"></a></div></div>
-</div></section>
-<footer>2026-12-30更新<br><a href="../tools/privacy.html">プライバシー</a><a href="../tools/">無料ツール</a></footer>
+<main>
+<div class="wrap top" data-section data-part="hero_video"><div class="frame"><video src="media/pitagora.mp4" poster="media/pitagora.jpg" muted loop playsinline autoplay preload="metadata" controls data-loop="1" data-part="hero_video" aria-label="装置が次々につながって動く様子(音なし)"></video></div><p class="cap0">12/28 寝てる間に <b>35個</b>できた<span>1日では99個。ぜんぶ、この出口から出てくる</span></p></div>
+<header class="wrap hero" data-section data-part="hero_chat"><h1>一言たのむ。<br>朝には、できてる。</h1>
+<div class="say" aria-label="実際にあったやりとり"><div class="bub"><small>12/29 0:20</small>「サイト作って」<i class="cur"></i></div><div class="done"><small>4:00</small>公開されました</div></div>
+<div class="go"><a class="big" data-cta="cta_top" href="https://coconala.com/services/4496977">街キットを見る</a><p class="need">Claude有料プランとMacで使えます</p></div></header>
+<section class="wrap sec" id="notes"><h2>実際に動いている装置の、作り方</h2><div class="list"><article class="d" style="--c:#f2ff00" data-section data-part="note_n3800182145e4"><a class="v" href="approval/" data-cta="demo_approval" aria-label="動いている画面を見る"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="big2">2,177<small> 件</small></div><svg class="bars" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><rect x="1.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#f2ff00"/><rect x="11.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#f2ff00"/><rect x="21.0" y="51.3" width="8.0" height="12.7" rx="2" fill="#f2ff00"/><rect x="31.0" y="43.0" width="8.0" height="21.0" rx="2" fill="#f2ff00"/><rect x="41.0" y="37.3" width="8.0" height="26.7" rx="2" fill="#f2ff00"/><rect x="51.0" y="41.2" width="8.0" height="22.8" rx="2" fill="#f2ff00"/><rect x="61.0" y="34.7" width="8.0" height="29.3" rx="2" fill="#f2ff00"/><rect x="71.0" y="50.0" width="8.0" height="14.0" rx="2" fill="#f2ff00"/><rect x="81.0" y="60.5" width="8.0" height="3.5" rx="2" fill="#f2ff00"/><rect x="91.0" y="50.4" width="8.0" height="13.6" rx="2" fill="#f2ff00"/><rect x="101.0" y="26.8" width="8.0" height="37.2" rx="2" fill="#f2ff00"/><rect x="111.0" y="36.0" width="8.0" height="28.0" rx="2" fill="#f2ff00"/><rect x="121.0" y="24.1" width="8.0" height="39.9" rx="2" fill="#f2ff00"/><rect x="131.0" y="20.2" width="8.0" height="43.8" rx="2" fill="#f2ff00"/><rect x="141.0" y="21.1" width="8.0" height="42.9" rx="2" fill="#f2ff00"/><rect x="151.0" y="21.1" width="8.0" height="42.9" rx="2" fill="#f2ff00"/><rect x="161.0" y="23.3" width="8.0" height="40.7" rx="2" fill="#f2ff00"/><rect x="171.0" y="27.2" width="8.0" height="36.8" rx="2" fill="#f2ff00"/><rect x="181.0" y="5.8" width="8.0" height="58.2" rx="2" fill="#f2ff00"/><rect x="191.0" y="11.4" width="8.0" height="52.6" rx="2" fill="#f2ff00"/><rect x="201.0" y="22.8" width="8.0" height="41.2" rx="2" fill="#f2ff00"/><rect x="211.0" y="17.1" width="8.0" height="46.9" rx="2" fill="#f2ff00"/><rect x="221.0" y="53.9" width="8.0" height="10.1" rx="2" fill="#f2ff00"/><rect x="231.0" y="30.3" width="8.0" height="33.7" rx="2" fill="#f2ff00"/><rect x="241.0" y="4.0" width="8.0" height="60.0" rx="2" fill="#f2ff00"/><rect x="251.0" y="7.5" width="8.0" height="56.5" rx="2" fill="#f2ff00"/><rect x="261.0" y="34.7" width="8.0" height="29.3" rx="2" fill="#f2ff00"/><rect x="271.0" y="18.5" width="8.0" height="45.5" rx="2" fill="#f2ff00"/><rect x="281.0" y="5.3" width="8.0" height="58.7" rx="2" fill="#f2ff00"/><rect x="291.0" y="59.6" width="8.0" height="4.4" rx="2" fill="#f2ff00"/></svg><div class="cap">この設計で動いている街の記録・2026-12-30時点</div></div></a><div class="t"><b>チャットが増えても迷わない、共通ファイルの作り方</b><span>コピペ用の指示文つき</span><a class="buy" href="https://note.com/teppei_lil_white/n/n3800182145e4" data-cta="note_n3800182145e4" data-article="n3800182145e4" rel="noopener">noteで読む　¥980</a></div></article><article class="d" style="--c:#3fd9ff" data-section data-part="note_nedc7dd356544"><a class="v" href="seo/" data-cta="demo_seo" aria-label="動いている画面を見る"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="big2">26<small> 件</small></div><svg class="bars" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><rect x="1.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="11.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="21.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="31.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="41.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="51.0" y="4.0" width="8.0" height="60.0" rx="2" fill="#3fd9ff"/><rect x="61.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="71.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="81.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="91.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="101.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="111.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="121.0" y="4.0" width="8.0" height="60.0" rx="2" fill="#3fd9ff"/><rect x="131.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="141.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="151.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="161.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="171.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="181.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="191.0" y="4.0" width="8.0" height="60.0" rx="2" fill="#3fd9ff"/><rect x="201.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="211.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="221.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="231.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="241.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="251.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="261.0" y="4.0" width="8.0" height="60.0" rx="2" fill="#3fd9ff"/><rect x="271.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="281.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/><rect x="291.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#3fd9ff"/></svg><div class="cap">自動で作ったタイトル案・2026-12-27時点</div></div></a><div class="t"><b>順位チェックとタイトル直しを自動にする</b><span>Python+Search Consoleの全コード</span><a class="buy" href="https://note.com/teppei_lil_white/n/nedc7dd356544" data-cta="note_nedc7dd356544" data-article="nedc7dd356544" rel="noopener">noteで読む　¥980</a></div></article><article class="d" style="--c:#ff9a6a" data-section data-part="note_nf373b7b4dff5"><a class="v" href="error/" data-cta="demo_error" aria-label="動いている画面を見る"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="big2">94<small> 件</small></div><svg class="bars" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><rect x="1.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/><rect x="11.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/><rect x="21.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/><rect x="31.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/><rect x="41.0" y="54.0" width="8.0" height="10.0" rx="2" fill="#ff9a6a"/><rect x="51.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/><rect x="61.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/><rect x="71.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/><rect x="81.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/><rect x="91.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/><rect x="101.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/><rect x="111.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/><rect x="121.0" y="54.0" width="8.0" height="10.0" rx="2" fill="#ff9a6a"/><rect x="131.0" y="4.0" width="8.0" height="60.0" rx="2" fill="#ff9a6a"/><rect x="141.0" y="4.0" width="8.0" height="60.0" rx="2" fill="#ff9a6a"/><rect x="151.0" y="24.0" width="8.0" height="40.0" rx="2" fill="#ff9a6a"/><rect x="161.0" y="24.0" width="8.0" height="40.0" rx="2" fill="#ff9a6a"/><rect x="171.0" y="4.0" width="8.0" height="60.0" rx="2" fill="#ff9a6a"/><rect x="181.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/><rect x="191.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/><rect x="201.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/><rect x="211.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/><rect x="221.0" y="54.0" width="8.0" height="10.0" rx="2" fill="#ff9a6a"/><rect x="231.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/><rect x="241.0" y="54.0" width="8.0" height="10.0" rx="2" fill="#ff9a6a"/><rect x="251.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/><rect x="261.0" y="24.0" width="8.0" height="40.0" rx="2" fill="#ff9a6a"/><rect x="271.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/><rect x="281.0" y="54.0" width="8.0" height="10.0" rx="2" fill="#ff9a6a"/><rect x="291.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff9a6a"/></svg><div class="cap">作った診断レポート・2026-12-29時点</div></div></a><div class="t"><b>自動投稿が止まった原因を順に切り分ける</b><span>トークン切れ・500エラーの全コード</span><a class="buy" href="https://note.com/teppei_lil_white/n/nf373b7b4dff5" data-cta="note_nf373b7b4dff5" data-article="nf373b7b4dff5" rel="noopener">noteで読む　¥980</a></div></article><article class="d" style="--c:#b8ff3d" data-section data-part="note_n5b925a90861f"><a class="v" href="tools/" data-cta="demo_tools" aria-label="動いている画面を見る"><div class="win"><div class="dots"><i></i><i></i><i></i></div><img class="shot" src="media/tool_zei.jpg" alt="消費税の計算ツールの実際の画面"><div class="cap"><b>14本</b> 公開中の計算ツール(実画面)</div></div></a><div class="t"><b>AIで無料の計算ツールを作って検索から呼ぶ</b><span>企画から計測までの手順+公開5日の正直な結果</span><a class="buy" href="https://note.com/teppei_lil_white/n/n5b925a90861f" data-cta="note_n5b925a90861f" data-article="n5b925a90861f" rel="noopener">noteで読む　¥980</a></div></article><article class="d" style="--c:#ffb347" data-section data-part="note_n055374ed02a9"><a class="v" href="blog/" data-cta="demo_blog" aria-label="動いている画面を見る"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="big2">55<small> 本</small></div><svg class="bars" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><rect x="1.0" y="44.0" width="8.0" height="20.0" rx="2" fill="#ffb347"/><rect x="11.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ffb347"/><rect x="21.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ffb347"/><rect x="31.0" y="24.0" width="8.0" height="40.0" rx="2" fill="#ffb347"/><rect x="41.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ffb347"/><rect x="51.0" y="24.0" width="8.0" height="40.0" rx="2" fill="#ffb347"/><rect x="61.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ffb347"/><rect x="71.0" y="34.0" width="8.0" height="30.0" rx="2" fill="#ffb347"/><rect x="81.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ffb347"/><rect x="91.0" y="24.0" width="8.0" height="40.0" rx="2" fill="#ffb347"/><rect x="101.0" y="44.0" width="8.0" height="20.0" rx="2" fill="#ffb347"/><rect x="111.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ffb347"/><rect x="121.0" y="24.0" width="8.0" height="40.0" rx="2" fill="#ffb347"/><rect x="131.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ffb347"/><rect x="141.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ffb347"/><rect x="151.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ffb347"/><rect x="161.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ffb347"/><rect x="171.0" y="4.0" width="8.0" height="60.0" rx="2" fill="#ffb347"/><rect x="181.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ffb347"/><rect x="191.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ffb347"/><rect x="201.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ffb347"/><rect x="211.0" y="34.0" width="8.0" height="30.0" rx="2" fill="#ffb347"/><rect x="221.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ffb347"/><rect x="231.0" y="34.0" width="8.0" height="30.0" rx="2" fill="#ffb347"/><rect x="241.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ffb347"/><rect x="251.0" y="34.0" width="8.0" height="30.0" rx="2" fill="#ffb347"/><rect x="261.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ffb347"/><rect x="271.0" y="34.0" width="8.0" height="30.0" rx="2" fill="#ffb347"/><rect x="281.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ffb347"/><rect x="291.0" y="44.0" width="8.0" height="20.0" rx="2" fill="#ffb347"/></svg><div class="cap">自動で公開した記事・2026-12-30時点</div></div></a><div class="t"><b>ブログの毎日更新を、Python1本で回す</b><span>Make卒業の全コード</span><a class="buy" href="https://note.com/teppei_lil_white/n/n055374ed02a9" data-cta="note_n055374ed02a9" data-article="n055374ed02a9" rel="noopener">noteで読む　¥1,980</a></div></article><article class="d" style="--c:#ff7fe0" data-section data-part="note_nfe0532d49d0e"><a class="v" href="sns/" data-cta="demo_sns" aria-label="動いている画面を見る"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="big2">395<small> 回</small></div><svg class="bars" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><rect x="1.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff7fe0"/><rect x="11.0" y="49.0" width="8.0" height="15.0" rx="2" fill="#ff7fe0"/><rect x="21.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff7fe0"/><rect x="31.0" y="19.0" width="8.0" height="45.0" rx="2" fill="#ff7fe0"/><rect x="41.0" y="4.0" width="8.0" height="60.0" rx="2" fill="#ff7fe0"/><rect x="51.0" y="4.0" width="8.0" height="60.0" rx="2" fill="#ff7fe0"/><rect x="61.0" y="19.0" width="8.0" height="45.0" rx="2" fill="#ff7fe0"/><rect x="71.0" y="19.0" width="8.0" height="45.0" rx="2" fill="#ff7fe0"/><rect x="81.0" y="49.0" width="8.0" height="15.0" rx="2" fill="#ff7fe0"/><rect x="91.0" y="49.0" width="8.0" height="15.0" rx="2" fill="#ff7fe0"/><rect x="101.0" y="19.0" width="8.0" height="45.0" rx="2" fill="#ff7fe0"/><rect x="111.0" y="19.0" width="8.0" height="45.0" rx="2" fill="#ff7fe0"/><rect x="121.0" y="4.0" width="8.0" height="60.0" rx="2" fill="#ff7fe0"/><rect x="131.0" y="19.0" width="8.0" height="45.0" rx="2" fill="#ff7fe0"/><rect x="141.0" y="4.0" width="8.0" height="60.0" rx="2" fill="#ff7fe0"/><rect x="151.0" y="4.0" width="8.0" height="60.0" rx="2" fill="#ff7fe0"/><rect x="161.0" y="19.0" width="8.0" height="45.0" rx="2" fill="#ff7fe0"/><rect x="171.0" y="4.0" width="8.0" height="60.0" rx="2" fill="#ff7fe0"/><rect x="181.0" y="4.0" width="8.0" height="60.0" rx="2" fill="#ff7fe0"/><rect x="191.0" y="34.0" width="8.0" height="30.0" rx="2" fill="#ff7fe0"/><rect x="201.0" y="19.0" width="8.0" height="45.0" rx="2" fill="#ff7fe0"/><rect x="211.0" y="34.0" width="8.0" height="30.0" rx="2" fill="#ff7fe0"/><rect x="221.0" y="4.0" width="8.0" height="60.0" rx="2" fill="#ff7fe0"/><rect x="231.0" y="34.0" width="8.0" height="30.0" rx="2" fill="#ff7fe0"/><rect x="241.0" y="19.0" width="8.0" height="45.0" rx="2" fill="#ff7fe0"/><rect x="251.0" y="34.0" width="8.0" height="30.0" rx="2" fill="#ff7fe0"/><rect x="261.0" y="19.0" width="8.0" height="45.0" rx="2" fill="#ff7fe0"/><rect x="271.0" y="34.0" width="8.0" height="30.0" rx="2" fill="#ff7fe0"/><rect x="281.0" y="34.0" width="8.0" height="30.0" rx="2" fill="#ff7fe0"/><rect x="291.0" y="62.0" width="8.0" height="2.0" rx="2" fill="#ff7fe0"/></svg><div class="cap">自動投稿した回数・2026-12-29時点</div></div></a><div class="t"><b>Threadsへの自動投稿を、自分のPythonで回す</b><span>Python版の全コードと旧Make版との比較</span><a class="buy" href="https://note.com/teppei_lil_white/n/nfe0532d49d0e" data-cta="note_nfe0532d49d0e" data-article="nfe0532d49d0e" rel="noopener">noteで読む　¥1,980</a></div></article></div></section>
+<section class="wrap sec" data-section data-part="cta_bottom"><div class="panel"><p>一言たのむだけ。<br>あとはAIが毎日動かします。</p><div><a class="big" data-cta="cta_bottom" href="https://coconala.com/services/4496977">街キットを見る</a></div></div></section>
+</main><footer><div class="wrap">2026-12-30更新 ・ <a href="../tools/privacy.html">プライバシー</a><a href="../tools/">無料ツール</a></div></footer>
+<div class="bar"><a class="big" data-cta="cta_bar" href="https://coconala.com/services/4496977">街キットを見る</a><button class="stop" id="stop" type="button" aria-pressed="false">動きを止める</button></div>
+<div class="lb" id="lb" role="dialog" aria-label="拡大表示"><img src="" alt=""><button type="button" aria-label="閉じる">閉じる</button></div>
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;
- if(e.isIntersecting){el.classList.add('on');const v=el.querySelector&&el.querySelector('video');if(v)v.play().catch(()=>{});
-  if(el.dataset.to&&!el.dataset.done){el.dataset.done=1;const to=+el.dataset.to,t0=performance.now(),D=1500;
-   (function s(n){const p=Math.min(1,(n-t0)/D),k=1-Math.pow(1-p,4);el.textContent=Math.round(to*k).toLocaleString('en-US');if(p<1)requestAnimationFrame(s)})(t0)}}
- else{const v=el.querySelector&&el.querySelector('video');if(v)v.pause()}}),{threshold:.35});
-document.querySelectorAll('.rv,.num').forEach(x=>{if(x.classList.contains('num'))x.textContent='0';io.observe(x)});
+(function(){
+var G=window.gtag||function(){};
+function ev(n,p){try{G('event',n,p)}catch(x){}}
+// 動きを止める/再生
+var stopped=false,sb=document.getElementById('stop');
+function vids(){return document.querySelectorAll('video[data-loop]')}
+function setStop(s){stopped=s;document.body.classList.toggle('paused',s);vids().forEach(function(v){s?v.pause():inView(v)&&v.play().catch(function(){})});if(sb){sb.textContent=s?'動きを再生':'動きを止める';sb.setAttribute('aria-pressed',s)}ev('motion_toggle',{part_id:'stop_button',state:s?'stopped':'playing'})}
+if(sb)sb.addEventListener('click',function(){setStop(!stopped)});
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function inView(el){var r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
+// 画面に入った動画だけ再生(重さ対策)
+var vio=new IntersectionObserver(function(es){es.forEach(function(x){var v=x.target;if(x.isIntersecting){if(!stopped&&!reduce)v.play().catch(function(){})}else v.pause()})},{threshold:.25});
+vids().forEach(function(v){vio.observe(v)});
+// 動画の進み具合(25/50/75/100%)
+document.querySelectorAll('video[data-part]').forEach(function(v){var got={};
+ v.addEventListener('timeupdate',function(){if(!v.duration)return;var p=v.currentTime/v.duration*100;[25,50,75,100].forEach(function(t){if(p>=t-(t==100?1:0)&&!got[t]){got[t]=1;ev('video_progress',{part_id:v.dataset.part,percent:t})}})});
+ v.addEventListener('ended',function(){got={}});v.addEventListener('seeked',function(){});
+});
+// 見えた部品
+var sio=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&!x.target.dataset.seen){x.target.dataset.seen=1;ev('section_view',{part_id:x.target.dataset.part})}})},{threshold:.4});
+document.querySelectorAll('[data-section]').forEach(function(s){sio.observe(s)});
+// スクロール深さ
+var sd={};addEventListener('scroll',function(){var h=document.documentElement,p=(scrollY+innerHeight)/h.scrollHeight*100;[25,50,75,100].forEach(function(t){if(p>=t-2&&!sd[t]){sd[t]=1;ev('scroll_depth',{percent:t,page:location.pathname})}})},{passive:true});
+// ボタン
+document.addEventListener('click',function(e){var a=e.target.closest('[data-cta]');if(a)ev('cta_click',{part_id:a.dataset.cta,article_id:a.dataset.article||'',link_url:a.getAttribute('href')||''});
+ var z=e.target.closest('[data-zoom]');if(z){var lb=document.getElementById('lb');lb.querySelector('img').src=z.dataset.zoom;lb.querySelector('img').alt=z.dataset.alt||'';lb.classList.add('on');lb.dataset.last=z.dataset.part||'';ev('image_zoom',{part_id:z.dataset.part||'',image:z.dataset.zoom});lb.querySelector('button').focus()}
+ if(e.target.closest('#lb')){document.getElementById('lb').classList.remove('on')}});
+addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
+// 数字のカウントアップ
+var nio=new IntersectionObserver(function(es){es.forEach(function(x){var el=x.target;if(x.isIntersecting&&!el.dataset.done){el.dataset.done=1;var to=+el.dataset.to;if(reduce){el.textContent=to.toLocaleString('en-US');return}var t0=performance.now(),D=1400;(function s(n){var p=Math.min(1,(n-t0)/D),k=1-Math.pow(1-p,4);el.textContent=Math.round(to*k).toLocaleString('en-US');if(p<1)requestAnimationFrame(s)})(t0)}})},{threshold:.4});
+document.querySelectorAll('.num[data-to]').forEach(function(n){n.textContent='0';nio.observe(n)});
+})();
 </script></body></html>
